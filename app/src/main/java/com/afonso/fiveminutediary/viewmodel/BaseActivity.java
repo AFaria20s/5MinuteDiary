@@ -36,6 +36,9 @@ public abstract class BaseActivity extends AppCompatActivity {
         super.attachBaseContext(LocaleManager.applyLanguage(newBase));
     }
 
+    /**
+     * Swiping algorithm to change activities by swiping Right or Left
+     */
     private void setupSwipeGesture() {
         gestureDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             private static final int SWIPE_THRESHOLD = 200;
@@ -61,6 +64,9 @@ public abstract class BaseActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * When user swipes left
+     */
     private void onSwipeLeft() {
         if (this instanceof MainActivity) {
             navigateToActivity(ProfileActivity.class);
@@ -69,6 +75,9 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * When user swipes right
+     */
     private void onSwipeRight() {
         if (this instanceof ProfileActivity) {
             navigateToActivity(MainActivity.class);
@@ -84,7 +93,6 @@ public abstract class BaseActivity extends AppCompatActivity {
     public boolean dispatchTouchEvent(MotionEvent event) {
         gestureDetector.onTouchEvent(event);
 
-        // Depois faz o comportamento do teclado
         if (event.getAction() == MotionEvent.ACTION_DOWN) {
             View v = getCurrentFocus();
             if (v instanceof EditText) {
